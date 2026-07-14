@@ -67,6 +67,7 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
     private var tabBaseImages: [UIImage?] = []
     private var tabSelectedImages: [UIImage?] = []
     private var suppressTabSelectEvent = false
+    private var lastSystemTabsSignature: String?
     private var transitionSnapshot: UIView?
     private var activeTransitionId: String?
     private var activeTransitionDirection = "forward"
@@ -218,6 +219,42 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
             let icons = call.getBool("icons", true)
 
             if self.usesSystemLiquidGlass && self.tabbarStyle.shape != .curve {
+                let signature = "\(labelVisibilityMode)|\(icons)|" + tabs.map { t -> String in
+                    let id = t["id"] as? String ?? ""
+                    let title = t["title"] as? String ?? ""
+                    let badge = t["badge"].map { String(describing: $0) } ?? ""
+                    let icon = t["icon"].map { String(describing: $0) } ?? ""
+                    let enabled = t["enabled"] as? Bool ?? true
+                    let tabHidden = t["hidden"] as? Bool ?? false
+                    return "\(id)#\(title)#\(badge)#\(icon)#\(enabled)#\(tabHidden)"
+                }.joined(separator: ";")
+                let noHiddenTabs = tabs.allSatisfy { !($0["hidden"] as? Bool ?? false) }
+                if signature == self.lastSystemTabsSignature,
+                   labelVisibilityMode == "labeled",
+                   noHiddenTabs,
+                   self.isWebViewHostedInSystemTabController,
+                   let tabBarController = self.tabBarController,
+                   !(tabBarController.viewControllers?.isEmpty ?? true) {
+                    if let selectedId = selectedId,
+                       let index = self.tabIds.firstIndex(of: selectedId),
+                       tabBarController.selectedIndex != index,
+                       index < (tabBarController.viewControllers?.count ?? 0) {
+                        self.suppressTabSelectEvent = true
+                        UIView.performWithoutAnimation {
+                            tabBarController.selectedIndex = index
+                        }
+                        self.suppressTabSelectEvent = false
+                    }
+                    self.floatingTabBar?.isHidden = true
+                    self.tabContainer?.isHidden = true
+                    self.showTabBarChrome(tabBarController.tabBar)
+                    self.layoutChrome()
+                    self.updateInsetsAndNotify()
+                    call.resolve(self.insetsResult())
+                    return
+                }
+                self.lastSystemTabsSignature = signature
+
                 let tabBar = self.ensureTabBar()
                 let (items, selectedIndex) = self.makeTabBarItems(
                     tabs,
@@ -907,6 +944,7 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
     }
 
     private func hideSystemTabBarChromeCompletely() {
+        lastSystemTabsSignature = nil
         applySystemTabBarItems([], selectedIndex: nil, animated: false)
         setSystemTabBarHidden(true)
         tabBarController?.view.isHidden = true
