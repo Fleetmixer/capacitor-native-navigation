@@ -906,7 +906,13 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
 
     private func hideTabBarChrome() {
         if usesSystemLiquidGlass && tabbarStyle.shape != .curve {
-            hideSystemTabBarChromeCompletely()
+            if isWebViewHostedInSystemTabController {
+                setSystemTabBarHidden(true)
+                tabContainer?.isHidden = true
+                floatingTabBar?.isHidden = true
+            } else {
+                hideSystemTabBarChromeCompletely()
+            }
         } else {
             restoreWebViewFromSystemTabController()
             hideSystemTabBarChromeCompletely()
@@ -920,8 +926,11 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
         tabBarController?.view.isHidden = false
         if usesSystemLiquidGlass && tabbarStyle.shape != .curve {
             setSystemTabBarHidden(false)
-            liftWebViewOverlaysAboveSystemTabs()
+            if !isWebViewHostedInSystemTabController {
+                liftWebViewOverlaysAboveSystemTabs()
+            }
             hostWebViewInSelectedSystemTab()
+            disableSystemTabTransitionViewInteraction()
         } else {
             tabBar.isHidden = false
         }
@@ -988,20 +997,33 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
     private func hostWebView(in viewController: UIViewController?) {
         guard usesSystemLiquidGlass,
               let webView = webView,
-              let selectedController = viewController as? NativeNavigationTabContentController else {
+              let tabBarController = tabBarController else {
+            return
+        }
+
+        if isWebViewHostedInSystemTabController, webView.superview === tabBarController.view {
             return
         }
 
         liftWebViewOverlaysAboveSystemTabs()
         captureOriginalWebViewPlacementIfNeeded(webView)
-        clearHostedWebViews(matching: webView, except: selectedController, preservingSnapshots: true)
-        guard selectedController.host(webView: webView) else {
-            isWebViewHostedInSystemTabController = false
+        clearHostedWebViews(matching: webView)
+        webView.removeFromSuperview()
+        tabBarController.view.insertSubview(webView, at: 0)
+        webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        webView.frame = tabBarController.view.bounds
+        isWebViewHostedInSystemTabController = true
+        disableSystemTabTransitionViewInteraction()
+        bringLiftedWebViewOverlaysToFront()
+    }
+
+    private func disableSystemTabTransitionViewInteraction() {
+        guard let containerView = tabBarController?.view else {
             return
         }
-        clearHostedWebViews(matching: webView, except: selectedController)
-        isWebViewHostedInSystemTabController = true
-        bringLiftedWebViewOverlaysToFront()
+        containerView.subviews
+            .filter { String(describing: type(of: $0)).contains("Transition") }
+            .forEach { $0.isUserInteractionEnabled = false }
     }
 
     private func liftWebViewOverlaysAboveSystemTabs() {
@@ -2470,8 +2492,9 @@ final class NativeNavigationTabContentController: UIViewController {
 
     override func loadView() {
         let view = UIView()
-        view.backgroundColor = .systemBackground
-        view.isOpaque = true
+        view.backgroundColor = .clear
+        view.isOpaque = false
+        view.isUserInteractionEnabled = false
         self.view = view
     }
 
