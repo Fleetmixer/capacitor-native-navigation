@@ -1,0 +1,1576 @@
+{
+  "api": {
+    "name": "NativeNavigationPlugin",
+    "slug": "nativenavigationplugin",
+    "docs": "Framework-agnostic native navigation chrome API.",
+    "tags": [],
+    "methods": [
+      {
+        "name": "configure",
+        "signature": "(options?: NativeNavigationConfigureOptions | undefined) => Promise<NativeNavigationInsetsResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "NativeNavigationConfigureOptions | undefined"
+          }
+        ],
+        "returns": "Promise<NativeNavigationInsetsResult>",
+        "tags": [],
+        "docs": "Configure the native chrome host and content inset behavior.",
+        "complexTypes": [
+          "NativeNavigationInsetsResult",
+          "NativeNavigationConfigureOptions"
+        ],
+        "slug": "configure"
+      },
+      {
+        "name": "setNavbar",
+        "signature": "(options: NativeNavigationNavbarOptions) => Promise<NativeNavigationInsetsResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "NativeNavigationNavbarOptions"
+          }
+        ],
+        "returns": "Promise<NativeNavigationInsetsResult>",
+        "tags": [],
+        "docs": "Render or update the native navbar.",
+        "complexTypes": [
+          "NativeNavigationInsetsResult",
+          "NativeNavigationNavbarOptions"
+        ],
+        "slug": "setnavbar"
+      },
+      {
+        "name": "setTabbar",
+        "signature": "(options: NativeNavigationTabbarOptions) => Promise<NativeNavigationInsetsResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "NativeNavigationTabbarOptions"
+          }
+        ],
+        "returns": "Promise<NativeNavigationInsetsResult>",
+        "tags": [],
+        "docs": "Render or update the native tabbar.",
+        "complexTypes": [
+          "NativeNavigationInsetsResult",
+          "NativeNavigationTabbarOptions"
+        ],
+        "slug": "settabbar"
+      },
+      {
+        "name": "beginTransition",
+        "signature": "(options?: NativeNavigationBeginTransitionOptions | undefined) => Promise<NativeNavigationTransitionResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "NativeNavigationBeginTransitionOptions | undefined"
+          }
+        ],
+        "returns": "Promise<NativeNavigationTransitionResult>",
+        "tags": [],
+        "docs": "Capture the current WebView and prepare a native transition.",
+        "complexTypes": [
+          "NativeNavigationTransitionResult",
+          "NativeNavigationBeginTransitionOptions"
+        ],
+        "slug": "begintransition"
+      },
+      {
+        "name": "finishTransition",
+        "signature": "(options?: NativeNavigationFinishTransitionOptions | undefined) => Promise<NativeNavigationTransitionResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "NativeNavigationFinishTransitionOptions | undefined"
+          }
+        ],
+        "returns": "Promise<NativeNavigationTransitionResult>",
+        "tags": [],
+        "docs": "Animate from the captured WebView snapshot to the current live WebView.",
+        "complexTypes": [
+          "NativeNavigationTransitionResult",
+          "NativeNavigationFinishTransitionOptions"
+        ],
+        "slug": "finishtransition"
+      },
+      {
+        "name": "getPluginVersion",
+        "signature": "() => Promise<PluginVersionResult>",
+        "parameters": [],
+        "returns": "Promise<PluginVersionResult>",
+        "tags": [],
+        "docs": "Returns the platform implementation version marker.",
+        "complexTypes": [
+          "PluginVersionResult"
+        ],
+        "slug": "getpluginversion"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'navbarBack', listenerFunc: (event: NativeNavigationBackEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'navbarBack'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationBackEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationBackEvent"
+        ],
+        "slug": "addlistenernavbarback-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'navbarItemTap', listenerFunc: (event: NativeNavigationBarItemTapEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'navbarItemTap'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationBarItemTapEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationBarItemTapEvent"
+        ],
+        "slug": "addlistenernavbaritemtap-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'tabSelect', listenerFunc: (event: NativeNavigationTabSelectEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'tabSelect'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationTabSelectEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationTabSelectEvent"
+        ],
+        "slug": "addlistenertabselect-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'safeAreaChanged', listenerFunc: (event: NativeNavigationSafeAreaChangedEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'safeAreaChanged'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationSafeAreaChangedEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationSafeAreaChangedEvent"
+        ],
+        "slug": "addlistenersafeareachanged-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'transitionStart', listenerFunc: (event: NativeNavigationTransitionEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'transitionStart'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationTransitionEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationTransitionEvent"
+        ],
+        "slug": "addlistenertransitionstart-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'transitionEnd', listenerFunc: (event: NativeNavigationTransitionEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'transitionEnd'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: NativeNavigationTransitionEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "NativeNavigationTransitionEvent"
+        ],
+        "slug": "addlistenertransitionend-"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "NativeNavigationInsetsResult",
+      "slug": "nativenavigationinsetsresult",
+      "docs": "Returned by methods that may change safe content bounds.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "insets",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationInsets"
+          ],
+          "type": "NativeNavigationInsets"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationInsets",
+      "slug": "nativenavigationinsets",
+      "docs": "Insets exposed to web content.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "top",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "right",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "bottom",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "left",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "navbarHeight",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "tabbarHeight",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationConfigureOptions",
+      "slug": "nativenavigationconfigureoptions",
+      "docs": "Global plugin configuration.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "enabled",
+          "tags": [],
+          "docs": "Enables or disables the native chrome host.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "platformStyle",
+          "tags": [],
+          "docs": "Native style preference. `auto` uses the current platform.",
+          "complexTypes": [
+            "NativeNavigationPlatformStyle"
+          ],
+          "type": "NativeNavigationPlatformStyle"
+        },
+        {
+          "name": "contentInsetMode",
+          "tags": [],
+          "docs": "When `css`, the plugin writes CSS variables on `document.documentElement`.",
+          "complexTypes": [
+            "NativeNavigationContentInsetMode"
+          ],
+          "type": "NativeNavigationContentInsetMode"
+        },
+        {
+          "name": "animationDuration",
+          "tags": [],
+          "docs": "Default native transition duration in milliseconds.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "colors",
+          "tags": [],
+          "docs": "Shared color hints for native bars.",
+          "complexTypes": [
+            "NativeNavigationColors"
+          ],
+          "type": "NativeNavigationColors"
+        },
+        {
+          "name": "glass",
+          "tags": [],
+          "docs": "Shared glass background defaults for native bars.",
+          "complexTypes": [
+            "NativeNavigationGlassOptions"
+          ],
+          "type": "NativeNavigationGlassOptions"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationColors",
+      "slug": "nativenavigationcolors",
+      "docs": "Native bar colors. Use CSS-style hex strings (`#RRGGBB` or `#AARRGGBB`).",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "dynamic",
+          "tags": [],
+          "docs": "When `true`, Android 12+ derives unspecified bar colors from Material You\nsystem palettes. Explicit color fields still win.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "tint",
+          "tags": [],
+          "docs": "Tint color for active buttons/items.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "inactiveTint",
+          "tags": [],
+          "docs": "Color for inactive tab items. Ignored on iOS 26+ unless\n`experimentalBakedTintColors` is enabled.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "background",
+          "tags": [],
+          "docs": "Optional background tint. Ignored on iOS 26+ so UIKit can preserve the\nsystem Liquid Glass navigation appearance.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "foreground",
+          "tags": [],
+          "docs": "Title and label text color where the native platform supports it.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "badgeBackground",
+          "tags": [],
+          "docs": "Badge background color for native tab badges.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "badgeText",
+          "tags": [],
+          "docs": "Badge text color for native tab badges.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "indicator",
+          "tags": [],
+          "docs": "Active tab indicator color on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "ripple",
+          "tags": [],
+          "docs": "Tab press ripple color on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationGlassOptions",
+      "slug": "nativenavigationglassoptions",
+      "docs": "Native glass background configuration.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "effect",
+          "tags": [],
+          "docs": "`liquidGlass` enables the Android 12+ live blurred WebView backdrop for\nnative bars. Android 11 and older keep a translucent surface fallback. iOS\nuses the platform-owned Liquid Glass behavior.",
+          "complexTypes": [
+            "NativeNavigationGlassEffect"
+          ],
+          "type": "NativeNavigationGlassEffect"
+        },
+        {
+          "name": "blurRadius",
+          "tags": [],
+          "docs": "Android blur radius in native dp for `liquidGlass`. Defaults to `18`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "surfaceAlpha",
+          "tags": [],
+          "docs": "Alpha multiplier for the tint surface over the glass backdrop. Defaults to\n`0.62`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationNavbarOptions",
+      "slug": "nativenavigationnavbaroptions",
+      "docs": "Native navbar state.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "hidden",
+          "tags": [],
+          "docs": "Hide the native navbar.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "Main title.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "subtitle",
+          "tags": [],
+          "docs": "Secondary title where supported by the platform.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "large",
+          "tags": [],
+          "docs": "Prefer a large iOS title style.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "transparent",
+          "tags": [],
+          "docs": "Prefer transparent/scroll-edge style.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "blurEffect",
+          "tags": [],
+          "docs": "iOS blur/material effect for the navbar background when glass is not\navailable. Defaults to `systemChromeMaterial` for transparent bars.",
+          "complexTypes": [
+            "NativeNavigationBlurEffect"
+          ],
+          "type": "NativeNavigationBlurEffect"
+        },
+        {
+          "name": "glass",
+          "tags": [],
+          "docs": "Optional glass background behavior. Overrides `configure({ glass })` for\nthis navbar update.",
+          "complexTypes": [
+            "NativeNavigationGlassOptions"
+          ],
+          "type": "NativeNavigationGlassOptions"
+        },
+        {
+          "name": "backButton",
+          "tags": [],
+          "docs": "Back button state.",
+          "complexTypes": [
+            "NativeNavigationBackButton"
+          ],
+          "type": "NativeNavigationBackButton"
+        },
+        {
+          "name": "leftItems",
+          "tags": [],
+          "docs": "Left-side action buttons.",
+          "complexTypes": [
+            "NativeNavigationBarButton"
+          ],
+          "type": "NativeNavigationBarButton[] | undefined"
+        },
+        {
+          "name": "rightItems",
+          "tags": [],
+          "docs": "Right-side action buttons.",
+          "complexTypes": [
+            "NativeNavigationBarButton"
+          ],
+          "type": "NativeNavigationBarButton[] | undefined"
+        },
+        {
+          "name": "colors",
+          "tags": [],
+          "docs": "Navbar color hints.",
+          "complexTypes": [
+            "NativeNavigationColors"
+          ],
+          "type": "NativeNavigationColors"
+        },
+        {
+          "name": "animated",
+          "tags": [],
+          "docs": "Animate native navbar changes.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBackButton",
+      "slug": "nativenavigationbackbutton",
+      "docs": "Native back button configuration.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "visible",
+          "tags": [],
+          "docs": "Show the native back affordance.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "Optional back title.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBarButton",
+      "slug": "nativenavigationbarbutton",
+      "docs": "A button shown in the native navbar.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "Stable id returned in `navbarItemTap`.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "Visible text label.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "icon",
+          "tags": [],
+          "docs": "Native icon descriptor.",
+          "complexTypes": [
+            "NativeNavigationIcon"
+          ],
+          "type": "NativeNavigationIcon"
+        },
+        {
+          "name": "enabled",
+          "tags": [],
+          "docs": "Whether the action is enabled. Defaults to `true`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationIcon",
+      "slug": "nativenavigationicon",
+      "docs": "A serializable icon descriptor. Framework nodes are intentionally not accepted\nbecause icons are rendered by native UI.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "src",
+          "tags": [],
+          "docs": "Cross-platform asset path or URL fallback.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "svg",
+          "tags": [],
+          "docs": "Cross-platform inline SVG markup. The native renderers support common icon\nshapes such as path, line, polyline, polygon, circle, and rect. SVG icons\nare rendered as template images by default so native tint colors still\napply.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "width",
+          "tags": [],
+          "docs": "Preferred rendered icon width in native points/dp. Defaults to `24`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "height",
+          "tags": [],
+          "docs": "Preferred rendered icon height in native points/dp. Defaults to `24`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "template",
+          "tags": [],
+          "docs": "When `true`, native tint colors are applied to the rendered SVG/image.\nDefaults to `true`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "ios",
+          "tags": [],
+          "docs": "iOS-specific SF Symbol, bundled image name, or inline SVG.",
+          "complexTypes": [],
+          "type": "{ sfSymbol?: string | undefined; image?: string | undefined; svg?: string | undefined; } | undefined"
+        },
+        {
+          "name": "android",
+          "tags": [],
+          "docs": "Android-specific drawable resource, asset name, or inline SVG.",
+          "complexTypes": [],
+          "type": "{ resource?: string | undefined; image?: string | undefined; svg?: string | undefined; } | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTabbarOptions",
+      "slug": "nativenavigationtabbaroptions",
+      "docs": "Native tabbar state.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "hidden",
+          "tags": [],
+          "docs": "Hide the native tabbar.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "tabs",
+          "tags": [],
+          "docs": "Tab definitions.",
+          "complexTypes": [
+            "NativeNavigationTab"
+          ],
+          "type": "NativeNavigationTab[] | undefined"
+        },
+        {
+          "name": "selectedId",
+          "tags": [],
+          "docs": "Currently selected tab id.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "labels",
+          "tags": [],
+          "docs": "Show text labels. Defaults to `true`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "labelVisibilityMode",
+          "tags": [],
+          "docs": "Native label visibility mode. Overrides `labels` when provided.",
+          "complexTypes": [
+            "NativeNavigationTabLabelVisibilityMode"
+          ],
+          "type": "NativeNavigationTabLabelVisibilityMode"
+        },
+        {
+          "name": "icons",
+          "tags": [],
+          "docs": "Show icons. Defaults to `true`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "colors",
+          "tags": [],
+          "docs": "Tabbar color hints.",
+          "complexTypes": [
+            "NativeNavigationColors"
+          ],
+          "type": "NativeNavigationColors"
+        },
+        {
+          "name": "blurEffect",
+          "tags": [],
+          "docs": "iOS blur/material effect for the tabbar background when glass is not\navailable.",
+          "complexTypes": [
+            "NativeNavigationBlurEffect"
+          ],
+          "type": "NativeNavigationBlurEffect"
+        },
+        {
+          "name": "glass",
+          "tags": [],
+          "docs": "Optional glass background behavior. Overrides `configure({ glass })` for\nthis tabbar update.",
+          "complexTypes": [
+            "NativeNavigationGlassOptions"
+          ],
+          "type": "NativeNavigationGlassOptions"
+        },
+        {
+          "name": "experimentalBakedTintColors",
+          "tags": [],
+          "docs": "Opt into the iOS 26 Liquid Glass tint workaround that renders active and\ninactive tab items into baked images. This can affect badge positioning\nand icon sizing, so it is disabled by default.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "disableTransparentOnScrollEdge",
+          "tags": [],
+          "docs": "Keep the iOS scroll-edge tabbar appearance from becoming transparent.\nMirrors Expo Router native tabs' `disableTransparentOnScrollEdge` option.\nDefaults to `false`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "disableIndicator",
+          "tags": [],
+          "docs": "Disable the Android active tab indicator.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "indicatorColor",
+          "tags": [],
+          "docs": "Active tab indicator color on Android. `colors.indicator` is also\nsupported.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "rippleColor",
+          "tags": [],
+          "docs": "Tab press ripple color on Android. `colors.ripple` is also supported.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "badgeBackgroundColor",
+          "tags": [],
+          "docs": "Badge background color. `colors.badgeBackground` is also supported.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "badgeTextColor",
+          "tags": [],
+          "docs": "Badge text color. `colors.badgeText` is also supported.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "style",
+          "tags": [],
+          "docs": "Optional native tabbar layout and shape customization.",
+          "complexTypes": [
+            "NativeNavigationTabbarStyle"
+          ],
+          "type": "NativeNavigationTabbarStyle"
+        },
+        {
+          "name": "animated",
+          "tags": [],
+          "docs": "Animate native tabbar changes.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTab",
+      "slug": "nativenavigationtab",
+      "docs": "A native tab item.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "Stable tab id returned in `tabSelect`.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "Visible tab label.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "icon",
+          "tags": [],
+          "docs": "Native icon descriptor.",
+          "complexTypes": [
+            "NativeNavigationIcon"
+          ],
+          "type": "NativeNavigationIcon"
+        },
+        {
+          "name": "selectedIcon",
+          "tags": [],
+          "docs": "Optional selected-state icon.",
+          "complexTypes": [
+            "NativeNavigationIcon"
+          ],
+          "type": "NativeNavigationIcon"
+        },
+        {
+          "name": "badge",
+          "tags": [],
+          "docs": "Optional badge. Numeric badges are supported on both platforms; text badge\nsupport depends on platform capabilities.",
+          "complexTypes": [],
+          "type": "string | number | undefined"
+        },
+        {
+          "name": "enabled",
+          "tags": [],
+          "docs": "Whether the tab is enabled. Defaults to `true`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "hidden",
+          "tags": [],
+          "docs": "Hide the tab item from the native tabbar. When the hidden tab is selected,\nnative platform constraints may keep it visible until another tab is\nselected.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTabbarStyle",
+      "slug": "nativenavigationtabbarstyle",
+      "docs": "Native tabbar layout and background shape options.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "shape",
+          "tags": [],
+          "docs": "`floating` keeps the existing capsule tabbar. `curve` draws a full-width\nbar with an included center action.",
+          "complexTypes": [
+            "NativeNavigationTabbarShape"
+          ],
+          "type": "NativeNavigationTabbarShape"
+        },
+        {
+          "name": "height",
+          "tags": [],
+          "docs": "Bar height in native points/dp. Defaults to `64` for `floating` and `76`\nfor `curve`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "horizontalMargin",
+          "tags": [],
+          "docs": "Horizontal margin in native points/dp. Defaults to `24` for `floating` and\n`0` for `curve`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "maxWidth",
+          "tags": [],
+          "docs": "Maximum tabbar width in native points/dp. Defaults to `430` for `floating`;\n`curve` uses the available width unless this is set.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "bottomGap",
+          "tags": [],
+          "docs": "Bottom gap above the platform safe area in native points/dp. Defaults to\n`10` for `floating` and `0` for `curve`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "cornerRadius",
+          "tags": [],
+          "docs": "Background corner radius in native points/dp. Defaults to a capsule radius\nfor `floating` and `0` for `curve`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "centerItemId",
+          "tags": [],
+          "docs": "Tab id promoted into the included center button for `curve`. Defaults to\nthe middle tab.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "centerButtonDiameter",
+          "tags": [],
+          "docs": "Included center button diameter in native points/dp. Defaults to `56`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "centerButtonLift",
+          "tags": [],
+          "docs": "Distance from the top of the center button to the top edge of the bar in\nnative points/dp. Defaults to half of `centerButtonDiameter`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "centerButtonColor",
+          "tags": [],
+          "docs": "Included center button color. Defaults to the active tint color.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "centerButtonIconColor",
+          "tags": [],
+          "docs": "Included center button icon color. Defaults to white.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTransitionResult",
+      "slug": "nativenavigationtransitionresult",
+      "docs": "Native transition result.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationTransitionDirection"
+          ],
+          "type": "NativeNavigationTransitionDirection"
+        },
+        {
+          "name": "duration",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBeginTransitionOptions",
+      "slug": "nativenavigationbegintransitionoptions",
+      "docs": "Begin a native transition transaction before JS changes route content.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "direction",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationTransitionDirection"
+          ],
+          "type": "NativeNavigationTransitionDirection"
+        },
+        {
+          "name": "duration",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "sourceRect",
+          "tags": [],
+          "docs": "Source rectangle for `zoom` transitions. Use viewport coordinates such as\nthose returned by `Element.getBoundingClientRect()`.",
+          "complexTypes": [
+            "NativeNavigationRect"
+          ],
+          "type": "NativeNavigationRect"
+        },
+        {
+          "name": "targetRect",
+          "tags": [],
+          "docs": "Destination rectangle for shared-element-style `zoom` transitions.",
+          "complexTypes": [
+            "NativeNavigationRect"
+          ],
+          "type": "NativeNavigationRect"
+        },
+        {
+          "name": "cornerRadius",
+          "tags": [],
+          "docs": "Corner radius used while animating a `zoom` transition.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationRect",
+      "slug": "nativenavigationrect",
+      "docs": "A rectangle in WebView viewport coordinates, expressed in native points/dp.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "x",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "width",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationFinishTransitionOptions",
+      "slug": "nativenavigationfinishtransitionoptions",
+      "docs": "Finish a native transition transaction after JS has changed route content.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "direction",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationTransitionDirection"
+          ],
+          "type": "NativeNavigationTransitionDirection"
+        },
+        {
+          "name": "duration",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "sourceRect",
+          "tags": [],
+          "docs": "Source rectangle for `zoom` transitions when no active source was recorded.",
+          "complexTypes": [
+            "NativeNavigationRect"
+          ],
+          "type": "NativeNavigationRect"
+        },
+        {
+          "name": "targetRect",
+          "tags": [],
+          "docs": "Destination rectangle for shared-element-style `zoom` transitions.",
+          "complexTypes": [
+            "NativeNavigationRect"
+          ],
+          "type": "NativeNavigationRect"
+        },
+        {
+          "name": "cornerRadius",
+          "tags": [],
+          "docs": "Corner radius used while animating a `zoom` transition.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PluginVersionResult",
+      "slug": "pluginversionresult",
+      "docs": "Plugin version payload.",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "version",
+          "tags": [],
+          "docs": "Version identifier returned by the platform implementation.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBackEvent",
+      "slug": "nativenavigationbackevent",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "source",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'navbar'"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBarItemTapEvent",
+      "slug": "nativenavigationbaritemtapevent",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "placement",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "'left' | 'right'"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTabSelectEvent",
+      "slug": "nativenavigationtabselectevent",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "title",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationSafeAreaChangedEvent",
+      "slug": "nativenavigationsafeareachangedevent",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "insets",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationInsets"
+          ],
+          "type": "NativeNavigationInsets"
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTransitionEvent",
+      "slug": "nativenavigationtransitionevent",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "NativeNavigationTransitionDirection"
+          ],
+          "type": "NativeNavigationTransitionDirection"
+        },
+        {
+          "name": "duration",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "NativeNavigationPlatformStyle",
+      "slug": "nativenavigationplatformstyle",
+      "docs": "Platform rendering preference for the native bars.",
+      "types": [
+        {
+          "text": "'auto'",
+          "complexTypes": []
+        },
+        {
+          "text": "'ios'",
+          "complexTypes": []
+        },
+        {
+          "text": "'android'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationContentInsetMode",
+      "slug": "nativenavigationcontentinsetmode",
+      "docs": "How the plugin exposes native bar sizes to web content.",
+      "types": [
+        {
+          "text": "'css'",
+          "complexTypes": []
+        },
+        {
+          "text": "'none'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationGlassEffect",
+      "slug": "nativenavigationglasseffect",
+      "docs": "Native glass background rendering preference.",
+      "types": [
+        {
+          "text": "'none'",
+          "complexTypes": []
+        },
+        {
+          "text": "'liquidGlass'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationBlurEffect",
+      "slug": "nativenavigationblureffect",
+      "docs": "Native material/blur effect preference.",
+      "types": [
+        {
+          "text": "'none'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemDefault'",
+          "complexTypes": []
+        },
+        {
+          "text": "'extraLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'light'",
+          "complexTypes": []
+        },
+        {
+          "text": "'dark'",
+          "complexTypes": []
+        },
+        {
+          "text": "'regular'",
+          "complexTypes": []
+        },
+        {
+          "text": "'prominent'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemUltraThinMaterial'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThinMaterial'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemMaterial'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThickMaterial'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemChromeMaterial'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemUltraThinMaterialLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThinMaterialLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemMaterialLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThickMaterialLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemChromeMaterialLight'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemUltraThinMaterialDark'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThinMaterialDark'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemMaterialDark'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemThickMaterialDark'",
+          "complexTypes": []
+        },
+        {
+          "text": "'systemChromeMaterialDark'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTabLabelVisibilityMode",
+      "slug": "nativenavigationtablabelvisibilitymode",
+      "docs": "Native tab label visibility behavior.",
+      "types": [
+        {
+          "text": "'auto'",
+          "complexTypes": []
+        },
+        {
+          "text": "'selected'",
+          "complexTypes": []
+        },
+        {
+          "text": "'labeled'",
+          "complexTypes": []
+        },
+        {
+          "text": "'unlabeled'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTabbarShape",
+      "slug": "nativenavigationtabbarshape",
+      "docs": "Native tabbar background shape.",
+      "types": [
+        {
+          "text": "'floating'",
+          "complexTypes": []
+        },
+        {
+          "text": "'curve'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "NativeNavigationTransitionDirection",
+      "slug": "nativenavigationtransitiondirection",
+      "docs": "Navigation animation direction.",
+      "types": [
+        {
+          "text": "'forward'",
+          "complexTypes": []
+        },
+        {
+          "text": "'back'",
+          "complexTypes": []
+        },
+        {
+          "text": "'root'",
+          "complexTypes": []
+        },
+        {
+          "text": "'tab'",
+          "complexTypes": []
+        },
+        {
+          "text": "'zoom'",
+          "complexTypes": []
+        },
+        {
+          "text": "'none'",
+          "complexTypes": []
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}
