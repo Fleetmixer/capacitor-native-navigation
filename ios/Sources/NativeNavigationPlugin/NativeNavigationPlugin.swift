@@ -542,6 +542,14 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
         return true
     }
 
+    public func tabBarController(
+        _ tabBarController: UITabBarController,
+        animationControllerForTransitionFrom fromVC: UIViewController,
+        to toVC: UIViewController
+    ) -> UIViewControllerAnimatedTransitioning? {
+        return NativeNavigationNoopTabTransition()
+    }
+
     public func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         guard !suppressTabSelectEvent else {
             hostWebViewInSelectedSystemTab()
@@ -845,7 +853,9 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
         let fallbackIndex = selectedIndex ?? previousSelectedIndex
         let index = min(max(fallbackIndex, 0), controllers.count - 1)
         hostWebView(in: controllers[index])
-        tabBarController.selectedIndex = index
+        UIView.performWithoutAnimation {
+            tabBarController.selectedIndex = index
+        }
         tabViewControllers = controllers
     }
 
@@ -2483,6 +2493,21 @@ final class NativeNavigationTabController: UITabBarController {
         view.backgroundColor = .systemBackground
         view.isOpaque = true
         tabBar.isTranslucent = !UIAccessibility.isReduceTransparencyEnabled
+    }
+}
+
+final class NativeNavigationNoopTabTransition: NSObject, UIViewControllerAnimatedTransitioning {
+    func transitionDuration(using transitionContext: UIViewControllerContextTransitioning?) -> TimeInterval {
+        return 0
+    }
+
+    func animateTransition(using transitionContext: UIViewControllerContextTransitioning) {
+        if let toViewController = transitionContext.viewController(forKey: .to),
+           let toView = transitionContext.view(forKey: .to) {
+            toView.frame = transitionContext.finalFrame(for: toViewController)
+            transitionContext.containerView.addSubview(toView)
+        }
+        transitionContext.completeTransition(true)
     }
 }
 
