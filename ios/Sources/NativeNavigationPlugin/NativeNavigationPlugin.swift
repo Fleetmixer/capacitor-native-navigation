@@ -918,18 +918,46 @@ public class NativeNavigationPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarContro
         }
 
         let tabBar = tabBarController.tabBar
-        if #available(iOS 18.0, *) {
-            tabBarController.setTabBarHidden(hidden, animated: false)
-        } else {
-            tabBar.isHidden = hidden
-        }
 
         if hidden {
-            setTabBarBackgroundSubviewsHidden(true, on: tabBar)
+            UIView.animate(
+                withDuration: 0.2,
+                delay: 0,
+                options: [.beginFromCurrentState, .allowUserInteraction],
+                animations: {
+                    tabBar.alpha = 0
+                },
+                completion: { _ in
+                    guard !self.tabbarVisible else {
+                        return
+                    }
+                    if #available(iOS 18.0, *) {
+                        tabBarController.setTabBarHidden(true, animated: false)
+                    } else {
+                        tabBar.isHidden = true
+                    }
+                    self.setTabBarBackgroundSubviewsHidden(true, on: tabBar)
+                }
+            )
         } else {
+            let presentedOpacity = tabBar.layer.presentation().map { CGFloat($0.opacity) }
+            let startAlpha: CGFloat = tabBar.isHidden ? 0 : (presentedOpacity ?? tabBar.alpha)
+            if #available(iOS 18.0, *) {
+                tabBarController.setTabBarHidden(false, animated: false)
+            } else {
+                tabBar.isHidden = false
+            }
             setTabBarBackgroundSubviewsHidden(false, on: tabBar)
             tabBar.setNeedsLayout()
             tabBar.layoutIfNeeded()
+            tabBar.alpha = startAlpha
+            UIView.animate(
+                withDuration: 0.2,
+                delay: 0,
+                options: [.beginFromCurrentState, .allowUserInteraction]
+            ) {
+                tabBar.alpha = 1
+            }
         }
     }
 
